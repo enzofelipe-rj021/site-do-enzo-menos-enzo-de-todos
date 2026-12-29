@@ -1,0 +1,399 @@
+/* =================================
+   1. CONFIGURAÇÕES GERAIS
+================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+:root {
+    --background: #08080d;
+    --surface: #11111a;
+    --purple: #9165ff;
+    --purple-light: #b69aff;
+    --text: #f5f3fa;
+    --muted: #9692a5;
+}
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+/* =================================
+   2. CABEÇALHO
+================================= */
+.navbar {
+    width: 100%;
+    padding: 25px 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: rgba(8,8,13,0.85);
+    backdrop-filter: blur(15px);
+}
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+.logo span {
+    color: var(--purple);
+}
+nav {
+    display: flex;
+    gap: 35px;
+}
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+nav a:hover {
+    color: var(--purple-light);
+}
+/* =================================
+   3. APRESENTAÇÃO PRINCIPAL
+================================= */
+.hero {
+    min-height: 85vh;
+    padding: 120px 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: var(--purple);
+    filter: blur(180px);
+    opacity: 0.18;
+    right: -100px;
+    top: 100px;
+    pointer-events: none;
+}
+.eyebrow {
+    color: var(--purple-light);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+.hero h1 {
+    font-size: clamp(42px, 7vw, 82px);
+    line-height: 1.08;
+    max-width: 850px;
+    letter-spacing: -3px;
+}
+.hero h1 span {
+    display: block;
+    color: var(--purple);
+}
+.description {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-top: 30px;
+}
+/* =================================
+   4. BOTÃO PRINCIPAL
+================================= */
+
+.main-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    width: fit-content;
+    padding: 17px 24px;
+    margin-top: 35px;
+    border: 1px solid var(--purple);
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+.main-button:hover {
+    background: var(--purple);
+    box-shadow: 0 0 30px rgba(145,101,255,0.3);
+    transform: translateY(-3px);
+}
+/* =================================
+   5. SEÇÕES DE CONTEÚDO
+================================= */
+.content-section {
+    padding: 110px 12%;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+.content-section h2,
+.surprise-section h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+}
+.content-section > p:last-child,
+.surprise-section > p:not(.eyebrow) {
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 600px;
+}
+/* =================================
+   6. ÁREA SURPRESA
+================================= */
+.surprise-section {
+    margin: 60px 9%;
+    padding: 90px 30px;
+    text-align: center;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(145,101,255,0.15),
+            transparent 65%
+        ),
+        var(--surface);
+    border: 1px solid rgba(145,101,255,0.2);
+    border-radius: 16px;
+}
+.surprise-section .eyebrow {
+    margin-bottom: 20px;
+}
+.surprise-section > p:not(.eyebrow) {
+    margin: 0 auto;
+}
+/* =================================
+   7. BOTÃO SURPREENDA-ME
+================================= */
+.surprise-button {
+    margin-top: 35px;
+    padding: 19px 35px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(
+        135deg,
+        #7544e8,
+        #a17aff
+    );
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(145,101,255,0.25);
+    transition: 0.3s ease;
+}
+.surprise-button:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 0 40px rgba(145,101,255,0.5);
+}
+.surprise-button:active {
+    transform: scale(0.96);
+}
+#surpriseResult {
+    min-height: 30px;
+    margin-top: 30px;
+    color: var(--purple-light);
+    font-size: 17px;
+    font-weight: bold;
+}
+/* =================================
+   8. RODAPÉ
+================================= */
+footer {
+    padding: 35px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+/* =================================
+   9. RESPONSIVIDADE
+================================= */
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 20px 6%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    .hero {
+        padding: 90px 7%;
+    }
+
+    .content-section {
+        padding: 80px 7%;
+    }
+
+    .surprise-section {
+        margin: 40px 5%;
+        padding: 70px 20px;
+    }
+
+}
+/* ANIMAÇÃO DAS SURPRESAS */
+
+#surpriseResult.show {
+    animation: surpriseAppear 0.5s ease forwards;
+}
+@keyframes surpriseAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* =================================
+   10. ANIMAÇÕES DE ENTRADA
+================================= */
+/* Animação inicial da apresentação */
+.hero > * {
+    animation: heroEntrance 0.8s ease both;
+}
+.hero > *:nth-child(1) {
+    animation-delay: 0.1s;
+}
+.hero > *:nth-child(2) {
+    animation-delay: 0.25s;
+}
+.hero > *:nth-child(3) {
+    animation-delay: 0.4s;
+}
+.hero > *:nth-child(4) {
+    animation-delay: 0.55s;
+}
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Animação das seções durante a rolagem */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Respeita quem prefere menos animações */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* SECÇÃO DE REDES SOCIAIS */
+.social-links {
+    text-align: center;
+    margin: 60px auto;
+    padding: 20px;
+}
+.social-links h2 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+/* ORGANIZAÇÃO DOS BOTÕES */
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+/* ESTILO DOS BOTÕES */
+.social-button {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #8b5cf6;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+/* EFEITO AO PASSAR O RATO */
+.social-button:hover {
+    background-color: #a78bfa;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+}
+/* ACESSIBILIDADE */
+.social-button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+/* MEU UNIVERSO */
+.universe,
+.video-section {
+    text-align: center;
+    margin: 70px auto;
+    padding: 20px;
+}
+.universe h2,
+.video-section h2 {
+    color: #a78bfa;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+.universe p {
+    color: #aaaaaa;
+    margin-bottom: 30px;
+}
+/* GALERIA */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+.photo-gallery img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 1px solid #39245e;
+    transition: 0.3s ease;
+}
+.photo-gallery img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+/* VÍDEO */
+.video-section video {
+    width: 100%;
+    max-width: 750px;
+    border-radius: 15px;
+    border: 1px solid #8b5cf6;
+    margin-top: 20px;
+}
